@@ -1,12 +1,10 @@
-import type {ReactNode} from 'react'
 import {redirect} from 'next/navigation'
 import {isOwner} from '@/lib/owner/session'
-import {LIFE_SOON_PATH} from '@/lib/owner/paths'
+import {LIFE_SOON_PATH, NEW_LIFE} from '@/lib/owner/paths'
 
 export const dynamic = 'force-dynamic'
 
-/** LIFE is closed to the public (owner, 24.11.2026). The middleware shows Coming soon first; this is the server's own lock. */
-export default async function LifeLayout({children}: {children: ReactNode}) {
-  if (!(await isOwner())) redirect(LIFE_SOON_PATH)
-  return <>{children}</>
+/** Frozen (owner, 22.12.2026): this old LIFE is never drawn. The middleware answers first; this is the server's own lock. */
+export default async function LifeLayout(): Promise<never> {
+  redirect((await isOwner()) ? NEW_LIFE : LIFE_SOON_PATH)
 }
