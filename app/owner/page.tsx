@@ -1,6 +1,6 @@
 import type {Metadata} from 'next'
-import Link from 'next/link'
 import {t} from '@/lib/i18n'
+import {NEW_LIFE} from '@/lib/owner/paths'
 import {isOwner} from '@/lib/owner/session'
 
 export const dynamic = 'force-dynamic'
@@ -16,7 +16,7 @@ export default async function OwnerDoor({searchParams}: {searchParams: {e?: stri
       {owner ? (
         <>
           <p className="font-body text-[15px] text-concrete">{t('life.owner.in')}</p>
-          <Link href="/life" className="flex min-h-tap items-center justify-center bg-red px-4 font-body text-[16px] font-extrabold text-sheet">{t('life.owner.enter')}</Link>
+          <a href={NEW_LIFE} className="flex min-h-tap items-center justify-center bg-red px-4 font-body text-[16px] font-extrabold text-sheet">{t('life.owner.enter')}</a>
         </>
       ) : (
         <form method="post" action="/api/owner" className="grid gap-3">
