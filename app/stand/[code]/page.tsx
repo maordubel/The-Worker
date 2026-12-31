@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: t('stand.meta.description'),
   robots: { index: false },
 }
-export const revalidate = 300
+export const revalidate = 21600
 
 export default function StandCodePage({ params }: { params: { code: string } }) {
   const code = cleanStandCode(params.code)
