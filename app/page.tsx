@@ -27,10 +27,10 @@ import { t } from '@/lib/i18n'
  * a greeting, היום בהפועל (three things for today's Israel date, `lib/daily`), and the
  * device's own way back into the archive and LIFE. The wall is untouched under it, and the
  * opening still plays over all of it (rule 30). The daily is resolved here, on the server,
- * for the date it is in Tel Aviv; the page is re-rendered every five minutes so the day
- * turns over at midnight there, not at midnight UTC.
+ * for the date it is in Tel Aviv; the page is re-rendered once in six hours at most
+ * (one free Vercel month for every app, 31.12.2026), so the day can turn over a few hours after midnight there.
  */
-export const revalidate = 300
+export const revalidate = 21600
 
 export default function BloomfieldPage() {
   const now = new Date()
